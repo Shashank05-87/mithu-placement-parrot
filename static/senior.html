@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tell Mithu about your interview</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-state="idle">
+<main>
+<section class="stage" aria-label="Conversation with Mithu">
+  <a class="back" href="/">Home</a>
+  <div class="bubble" id="bubble">Hi, I'm Mithu. I repeat only what I'm told. What should I call you?</div>
+
+  <button class="perch" id="perch" aria-label="Mithu the parrot. Tap to interrupt."></button>
+
+  <div class="turn" role="status">
+    <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <strong id="label"></strong>
+    <span id="hint"></span>
+  </div>
+
+  <form id="intro">
+    <input id="name" maxlength="30" placeholder="Your first name" aria-label="Your first name" autocomplete="given-name" required>
+    <button>Talk to Mithu</button>
+  </form>
+  <div class="controls">
+    <button id="sent" hidden>Done speaking</button>
+    <button id="resume" hidden>Speak again</button>
+    <button id="end" class="quiet" hidden>Finish</button>
+  </div>
+  <p class="heard" id="heard"></p>
+  <p class="privacy">Audio goes to Groq to be transcribed. Only the cards you approve are kept.</p>
+</section>
+
+<section class="wall">
+  <div id="mine" hidden>
+    <h1 id="mineTitle"></h1>
+    <p id="mineHint">Each question lands here as you mention it.</p>
+    <div class="facts">
+      <label>Company<input id="company" readonly></label>
+      <label>Role<input id="role" readonly></label>
+      <label>Round<input id="round" readonly></label>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div id="review" hidden>
+      <label class="check"><input type="checkbox" id="showName"> <span id="showNameText"></span></label>
+      <button id="save">Pin these for juniors</button>
+    </div>
+  </div>
+
+  <div id="empty">
+    <h1>Your cards will land here</h1>
+    <p>Mention a question to Mithu and it becomes a card. You check every card before juniors see it.</p>
+  </div>
+  <div id="pinned" hidden>
+    <h1 id="pinnedTitle"></h1>
+    <p>Juniors preparing for this company can see your cards now.</p>
+    <a class="button" id="seeCards">See them as a junior</a>
+  </div>
+</section>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/senior.js"></script>
+</body>
+</html>

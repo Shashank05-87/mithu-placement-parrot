@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mithu, the placement parrot</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-state="idle" class="landing">
+<main>
+  <a class="door senior" href="/senior">
+    <h1>I just had an interview</h1>
+    <p>Talk to Mithu for two minutes, in Hindi or English. He turns what you remember into cards.</p>
+    <span class="button">Tell Mithu</span>
+  </a>
+  <a class="door junior" href="/junior">
+    <h1>I have one coming up</h1>
+    <p>Pick a company and see what seniors were really asked, round by round.</p>
+    <span class="button">See the questions</span>
+  </a>
+  <div class="mascot" id="mascot"></div>
+</main>
+<script src="/static/common.js"></script>
+<script>loadParrot($("mascot"));</script>
+</body>
+</html>

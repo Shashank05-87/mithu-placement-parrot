@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" aria-hidden="true">
+    <g class="waves" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round">
+      <path d="M262 84q14 22 0 44"/><path d="M277 70q24 36 0 72"/>
+    </g>
+    <g class="body">
+      <path d="M112 196 L84 292 L104 286 L112 298 L142 214Z" fill="#137a5b"/>
+      <path d="M92 150c0-52 30-84 68-84s58 34 54 82c-4 50-34 78-66 78s-56-30-56-76Z" fill="#37b24d"/>
+      <path d="M152 120c26 6 44 26 42 56-2 24-20 42-42 44-12-26-14-72 0-100Z" fill="#a9e34b"/>
+      <path class="wing" d="M100 136c26-6 50 10 52 42 1 22-10 40-26 50-24-14-38-52-26-92Z" fill="#1d8a45"/>
+      <path d="M112 160q18 6 26 26M110 178q14 6 20 20" stroke="#137a5b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="head">
+      <circle cx="166" cy="84" r="50" fill="#40c057"/>
+      <path d="M152 36q-14-20-32-14 14 6 14 22M164 34q-4-22-22-24 10 10 8 26" fill="#1d8a45"/>
+      <path d="M122 106q34 38 82 20" stroke="#22272b" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M118 116q36 40 86 22" stroke="#f06595" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path class="jaw" d="M200 100q18 2 24 14-14 12-28 2Z" fill="#a51111"/>
+      <path d="M196 62q46-4 48 34 0 14-8 22-4-16-40-16Z" fill="#e03131"/>
+      <circle cx="180" cy="74" r="15" fill="#fff"/>
+      <g class="eye"><circle cx="183" cy="74" r="8" fill="#22272b"/><circle cx="186" cy="71" r="2.6" fill="#fff"/></g>
+      <rect class="lid" x="163" y="57" width="34" height="34" rx="16" fill="#2f9e44"/>
+    </g>
+    <rect x="40" y="224" width="222" height="14" rx="7" fill="#7a4419"/>
+    <path d="M136 218v22M150 218v22M164 218v22" stroke="#f59f00" stroke-width="8" stroke-linecap="round"/>
+  </svg>

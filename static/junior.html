@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did they ask?</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="prep">
+<header class="band">
+  <a class="back" href="/">Home</a>
+  <div id="pick">
+    <h1>Which company is next?</h1>
+    <input id="search" placeholder="Type a company" aria-label="Find a company">
+  </div>
+  <div id="chosen" hidden>
+    <a href="#" class="all">All companies</a>
+    <h1 id="company"></h1>
+    <p id="summary" role="status"></p>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+<main class="wall">
+  <div class="tiles" id="tiles"></div>
+  <div id="rounds" hidden></div>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/junior.js"></script>
+</body>
+</html>

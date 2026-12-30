@@ -1,0 +1,102 @@
+@font-face{font-family:Baloo;font-weight:700;src:url(fonts/baloo-2-latin-700-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:700;src:url(fonts/baloo-2-devanagari-700-normal.woff2);unicode-range:U+0900-097F,U+200C-200D}
+@font-face{font-family:Hind;font-weight:400;src:url(fonts/hind-latin-400-normal.woff2)}
+@font-face{font-family:Hind;font-weight:400;src:url(fonts/hind-devanagari-400-normal.woff2);unicode-range:U+0900-097F,U+200C-200D}
+@font-face{font-family:Hind;font-weight:600;src:url(fonts/hind-latin-600-normal.woff2)}
+@font-face{font-family:Hind;font-weight:600;src:url(fonts/hind-devanagari-600-normal.woff2);unicode-range:U+0900-097F,U+200C-200D}
+
+:root{--ink:#1d2b26;--leaf:#0f5c43;--mango:#ffc23d;--guava:#ff8fa0;--mist:#e9f1ed;--sky:#a9dcf3;--mouth:0;--level:0}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;font:400 17px/1.45 Hind,sans-serif;color:var(--ink);background:var(--mist)}
+h1,h2{font-family:Baloo,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:2.1rem} h2{font-size:1.7rem}
+input,button,textarea{font:inherit;color:inherit}
+button,.button{cursor:pointer;border:0;display:inline-block;text-decoration:none;border-radius:999px;padding:12px 22px;background:var(--leaf);color:#fff;font-weight:600}
+button:hover,.button:hover{background:#0a4632} button.quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+main{display:block}
+main:has(.stage){display:grid;grid-template-columns:minmax(340px,5fr) 8fr;min-height:100vh}
+
+/* Mithu's side. The whole panel changes colour when it is your turn. */
+.stage{position:sticky;top:0;height:100vh;min-height:680px;padding:28px;display:flex;flex-direction:column;align-items:center;
+ text-align:center;gap:12px;background:var(--mango);transition:background .35s}
+[data-state=listening] .stage{background:var(--guava)}
+.bubble{background:#fff;border-radius:22px;padding:16px 20px;font-size:1.2rem;font-weight:600;max-width:24em;position:relative;
+ min-height:3.4em;display:grid;place-items:center;margin-bottom:8px}
+.bubble::after{content:"";position:absolute;bottom:-15px;left:56%;border:9px solid transparent;border-top-color:#fff;border-left-color:#fff}
+.perch{background:none!important;padding:0;border-radius:32px;width:min(100%,300px);flex:0 1 300px;min-height:180px}
+.perch svg{width:100%;height:100%;overflow:visible}
+.head{transform-origin:150px 120px;transition:transform .35s} .body{transform-origin:150px 230px;animation:breathe 3.6s ease-in-out infinite}
+.jaw{transform-origin:200px 102px;transform:rotate(calc(var(--mouth)*26deg)) translateY(calc(var(--mouth)*5px))}
+.wing{transform-origin:112px 140px} .lid{transform-origin:180px 57px;transform:scaleY(0);animation:blink 4.8s infinite}
+.waves{opacity:0} .eye{transition:transform .3s}
+[data-state=speaking] .head{transform:rotate(calc(var(--mouth)*-5deg))}
+[data-state=speaking] .wing{animation:flap .7s ease-in-out infinite alternate}
+[data-state=listening] .head{transform:rotate(13deg) translateX(5px)}
+[data-state=listening] .waves{opacity:calc(.25 + var(--level)*.75)}
+[data-state=thinking] .head{transform:rotate(-9deg)} [data-state=thinking] .eye{transform:translate(1px,-6px)}
+@keyframes breathe{50%{transform:scaleY(1.02)}} @keyframes flap{to{transform:rotate(9deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
+
+.turn{display:flex;flex-direction:column;align-items:center;min-height:86px}
+.turn strong{font:700 1.75rem/1.15 Baloo,sans-serif} .turn span{min-height:1.4em}
+.meter{display:flex;gap:6px;height:30px;align-items:center;visibility:hidden}
+[data-state=listening] .meter{visibility:visible}
+.meter i{width:7px;border-radius:9px;background:var(--ink);height:calc(7px + var(--level)*var(--h)*23px)}
+.meter i:nth-child(1),.meter i:nth-child(7){--h:.35}.meter i:nth-child(2),.meter i:nth-child(6){--h:.65}
+.meter i:nth-child(3),.meter i:nth-child(5){--h:.85}.meter i:nth-child(4){--h:1}
+#intro{display:flex;gap:8px;width:100%;max-width:400px} #intro input{flex:1;min-width:0;border:0;border-radius:999px;padding:12px 20px;background:#fff}
+.controls{display:flex;gap:10px;min-height:49px}
+.heard{margin:0;max-width:26em;max-height:4.4em;overflow:auto} .heard b{font-weight:600}
+.privacy{margin:auto 0 0;font-size:.9rem}
+
+/* The wall of cards. */
+.wall{padding:36px clamp(20px,4vw,56px) 64px;min-width:0} #mine{margin-bottom:56px}
+#mine>p{margin:6px 0 18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.facts label{font-size:.9rem} .facts input{display:block;width:100%;border:0;border-bottom:2px solid #9db5aa;background:none;padding:4px 0;font-size:1.1rem;font-weight:600;border-radius:0}
+.reviewing .facts input,.reviewing .card textarea{background:#fff;border-bottom:2px dashed var(--leaf)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:#fff;border-radius:6px 6px 18px 6px;padding:0 18px 14px;display:flex;flex-direction:column;min-height:170px;
+ box-shadow:0 2px 0 #c4d4cc;transform:rotate(var(--tilt,0deg));overflow:hidden}
+.card header{margin:0 -18px 14px;padding:7px 18px;background:var(--c);color:#fff;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.card p,.card textarea{font:600 1.12rem/1.35 Hind,sans-serif;margin:0;flex:1;overflow-wrap:anywhere}
+.card textarea{border:0;background:none;resize:none;width:100%;padding:0;field-sizing:content;min-height:4em}
+.card footer{margin-top:12px;font-size:.92rem;color:#4b5f56}
+.card header button{background:none;padding:0 4px;font-size:1.3rem;line-height:1}
+.card.new{animation:land .7s cubic-bezier(.2,.9,.3,1.15)} .card.changed{animation:nudge .5s}
+@keyframes land{from{transform:translate(-60vw,20vh) rotate(-24deg) scale(.3);opacity:0}}
+@keyframes nudge{40%{transform:scale(1.05)}}
+#review{margin-top:22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center} .check input{width:18px;height:18px;vertical-align:-3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.chips button{background:#fff;color:var(--ink);padding:6px 15px;font-weight:400} .chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.empty{grid-column:1/-1;margin:0}
+
+.back{align-self:flex-start;color:inherit;font-weight:600} #pinned .button,#empty p{margin-top:10px}
+
+/* Landing: two doors, with Mithu sitting between them. */
+.landing main{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;position:relative}
+.door{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:48px clamp(28px,6vw,88px) 11vh;color:var(--ink);text-decoration:none;align-items:flex-start}
+.door h1{font-size:clamp(2.2rem,4.2vw,3.6rem);max-width:8em} .door p{margin:0;font-size:1.15rem;max-width:25em}
+.door .button{margin-top:8px;font-size:1.1rem} .door.senior{background:var(--mango)} .door.junior{background:var(--sky)}
+.door:focus-visible{outline-offset:-8px} .door:hover .button{background:#0a4632}
+.mascot{position:absolute;left:50%;top:5vh;width:min(38vh,340px);translate:-50% 0;pointer-events:none;transition:transform .35s}
+.mascot svg{width:100%;overflow:visible;display:block} .landing:has(.senior:hover,.senior:focus-visible) .mascot{transform:scaleX(-1)}
+
+/* Junior page. */
+.band{background:var(--sky);padding:28px clamp(20px,6vw,88px) 32px} .band h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:18px 0 14px}
+.band .all{display:inline-block;margin-top:18px;color:inherit} .band .all+h1{margin-top:4px} .band p{margin:0 0 16px;font-size:1.1rem}
+.band input{border:0;border-radius:999px;background:#fff;padding:15px 24px;font-size:1.2rem;width:min(100%,460px)}
+.band .chips{margin:16px 0 0} .prep .wall{padding-inline:clamp(20px,6vw,88px)}
+.bar{display:flex;gap:3px;height:12px;border-radius:99px;overflow:hidden} .band .bar{height:18px;max-width:760px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.tile{background:#fff;border-radius:18px;padding:22px;color:inherit;text-decoration:none;box-shadow:0 2px 0 #c4d4cc;transition:transform .15s}
+.tile:hover{transform:translateY(-4px)} .tile h2{overflow-wrap:anywhere} .tile p{margin:6px 0 18px}
+.round{margin-bottom:44px} .round h2{margin-bottom:16px}
+.tick{align-self:flex-start;margin-top:12px;padding:6px 14px;font-size:.95rem;background:var(--mist);color:var(--ink)} .tick:hover{background:#d5e4dc}
+.card.done{background:#dff3e4} .card.done .tick{background:var(--leaf);color:#fff}
+
+@media(max-width:860px){main:has(.stage){display:block}.stage{position:static;height:auto;min-height:0;padding:22px 18px}.perch{max-width:230px}
+ .landing main{grid-template-columns:1fr;padding-top:230px;background:var(--mango)}.door{padding:28px 24px 36px;justify-content:center}.mascot{top:14px;width:200px}
+ @keyframes land{from{transform:translateY(-40vh) scale(.3);opacity:0}}}
+@media(prefers-reduced-motion:reduce){.body,.wing,.lid,.card{animation:none!important}.mascot,.tile{transition:none}.stage,.head,.eye{transition:none}}
